@@ -296,6 +296,84 @@ img{max-width:100%}
 </div>
 </section>
 
+
+<style>
+.crmSec{max-width:1240px;margin:0 auto;padding:72px 28px 80px}
+.crmSec .kicker{text-align:center;font-weight:800;letter-spacing:.14em;font-size:12px;color:#4d7c0f;text-transform:uppercase}
+.crmSec h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(36px,5vw,60px);line-height:1.05;text-align:center;margin:14px auto 10px}
+.crmSec h2 em{color:#4d7c0f}
+.crmSec .sub{text-align:center;color:#3d5a51;max-width:640px;margin:0 auto 36px;font-size:17px;line-height:1.5}
+.crmWin{display:grid;grid-template-columns:230px 1fr;background:#fbf8f1;border:1px solid #dfe8cf;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(7,51,42,.35)}
+.crmSide{background:#07332a;color:#e9f2e4;padding:20px 14px}
+.crmSide .brand{font-weight:800;font-size:19px;padding:2px 10px 14px;color:#fff}
+.crmSide .brand span{color:#a3e635}
+.crmMenu{display:flex;flex-direction:column;gap:2px}
+.crmMenu button{appearance:none;border:0;background:transparent;color:#d7e6d2;font:600 14.5px Manrope,sans-serif;text-align:left;padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.crmMenu button:hover{background:rgba(255,255,255,.08)}
+.crmMenu button.on{background:#a3e635;color:#07332a;font-weight:800}
+.crmMain{padding:28px;min-height:480px}
+.crmMain .crumb{font-size:12.5px;color:#7a8a7d;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.crmMain h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:600;margin:4px 0 6px;color:#07332a}
+.crmMain .desc{color:#3d5a51;line-height:1.55;max-width:560px;margin:0 0 20px}
+.crmFields{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.crmFields span{background:#eef6df;border:1px solid #d8e6c8;color:#2f5233;font-weight:700;font-size:13px;border-radius:999px;padding:7px 13px}
+.crmMock{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.crmCard{background:#fff;border:1px solid #e3ecd6;border-radius:16px;padding:16px;min-height:104px}
+.crmCard.dark{background:#07332a;color:#fff;border-color:#07332a}
+.crmCard .t{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7a8a7d}
+.crmCard.dark .t{color:#a3e635}
+.crmCard .v{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;margin:6px 0 2px}
+.crmCard .d{font-size:13.5px;color:#5b7163;line-height:1.45}
+.crmCard.dark .d{color:#cfe3c8}
+.crmRow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eef2e4;font-size:14px}
+.crmRow:last-child{border-bottom:0}
+.crmRow b{color:#07332a}.crmRow span{color:#7a8a7d;white-space:nowrap}
+.crmBar{height:8px;background:#eef6df;border-radius:999px;overflow:hidden;margin-top:10px}
+.crmBar i{display:block;height:100%;background:#84cc16;border-radius:999px}
+.crmPill{display:inline-block;background:#dcfce7;color:#166534;font-weight:800;font-size:12px;border-radius:999px;padding:3px 10px}
+.crmFlow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.crmFlow .step{background:#fff;border:1px solid #d8e6c8;border-radius:14px;padding:12px 14px}
+.crmFlow .arr{color:#84cc16;font-weight:900}
+@media(max-width:760px){.crmSec{padding:52px 16px 60px}.crmWin{grid-template-columns:1fr}.crmSide{padding:14px 10px}.crmSide .brand{display:none}.crmMenu{flex-direction:row;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.crmMain{padding:20px 16px;min-height:0}.crmMain h3{font-size:32px}}
+</style>
+<section class="crmSec" id="crm">
+<div class="kicker">Por dentro do ImobZap</div>
+<h2>Cada campo do CRM, <em>na sequência do menu</em></h2>
+<p class="sub">Toque em cada item e veja a tela real do sistema: do Dashboard às Integrações, tudo trabalhando junto.</p>
+<div class="crmWin">
+<aside class="crmSide"><div class="brand">Imob<span>Zap</span></div><nav class="crmMenu" id="crmMenu"></nav></aside>
+<div class="crmMain" id="crmMain"></div>
+</div>
+</section>
+<script>
+(function(){
+var F=[
+["Dashboard","Dashboard do Gestor","VGV, leads recebidos e atendidos, visitas agendadas e conversão do mês, em uma tela só.",["VGV realizado","Leads recebidos","Visitas agendadas","Conversão"],'<div class="crmCard dark"><div class="t">VGV</div><div class="v">Meta do mês</div><div class="d">VGV realizado · Vendas · % da meta</div><div class="crmBar"><i style="width:62%"></i></div></div><div class="crmCard"><div class="t">Leads recebidos</div><div class="v">Hoje</div><div class="d">Atendidos · Pendentes · Tempo médio de resposta</div></div><div class="crmCard"><div class="t">Desempenho dos corretores</div><div class="d" style="margin-top:10px">Leads e vendas por mês, com ranking da equipe.</div></div>'],
+["Agenda","Agenda","Visitas e compromissos da equipe organizados por corretor, com lembrete antes do horário.",["Visitas","Compromissos","Lembretes"],'<div class="crmCard"><div class="crmRow"><b>Visita · Casa 4 suítes</b><span>09:00</span></div><div class="crmRow"><b>Retorno · Lead Meta Ads</b><span>11:30</span></div><div class="crmRow"><b>Assinatura · Contrato</b><span>15:00</span></div></div>'],
+["Leads","Leads","Funil completo do primeiro contato à proposta. Clicou no lead, abre a conversa dele no WhatsApp.",["Funil Kanban","Origem do lead","Abre no WhatsApp"],'<div class="crmCard"><div class="t">Novo</div><div class="d" style="margin-top:8px">Lead Instagram Direct</div><span class="crmPill">Institucional</span></div><div class="crmCard"><div class="t">Em atendimento</div><div class="d" style="margin-top:8px">Lead Meta Ads</div><span class="crmPill">Roleta</span></div><div class="crmCard"><div class="t">Visita</div><div class="d" style="margin-top:8px">Casa Incrível · 4 suítes</div><span class="crmPill">Agendada</span></div>'],
+["Vendas","Vendas","Vendas fechadas, VGV por corretor e por empreendimento, sem planilha paralela.",["VGV","Por corretor","Por empreendimento"],'<div class="crmCard"><div class="crmRow"><b>Casa 4 suítes</b><span>Fechada</span></div><div class="crmRow"><b>Apartamento 3 dorms</b><span>Proposta</span></div><div class="crmRow"><b>Lançamento Penha</b><span>Reserva</span></div></div>'],
+["Comissões","Comissões","Financeiro de comissões calculado a partir da venda: quem recebe, quanto e quando.",["Cálculo automático","Repasse","Histórico"],'<div class="crmCard dark"><div class="t">Comissões do mês</div><div class="v">Financeiro</div><div class="d">A receber · Pagas · Pendentes</div></div><div class="crmCard"><div class="crmRow"><b>Corretor</b><span>Repasse</span></div><div class="crmRow"><b>Gerente</b><span>Repasse</span></div><div class="crmRow"><b>Imobiliária</b><span>Saldo</span></div></div>'],
+["Equipes","Equipes","Corretores, gerentes e diretores com permissões por função. Cada um vê só o que precisa.",["Permissões por função","Multi-cliente"],'<div class="crmCard"><div class="crmRow"><b>Diretor</b><span>Acesso total</span></div><div class="crmRow"><b>Gerente</b><span>Equipe e integrações</span></div><div class="crmRow"><b>Corretor</b><span>Seus leads</span></div></div>'],
+["Roletas","Roletas","Distribuição automática de leads entre corretores, incluindo a roleta institucional.",["Distribuição automática","Institucional","Ordem da fila"],'<div class="crmCard"><div class="t">Próximo da fila</div><div class="v">Roleta ativa</div><div class="d">Lead novo entra e já cai com o corretor da vez.</div></div><div class="crmCard"><div class="crmRow"><b>1º da fila</b><span>Recebe agora</span></div><div class="crmRow"><b>2º da fila</b><span>Aguardando</span></div></div>'],
+["Empreendimentos","Empreendimentos","Projetos e imóveis cadastrados, ligados aos leads e às campanhas de cada lançamento.",["Lançamentos","Imóveis","Ligado ao lead"],'<div class="crmCard"><div class="t">Lançamento</div><div class="v">Projeto na Penha</div><div class="d">Leads do projeto em um lugar só.</div></div><div class="crmCard"><div class="t">Pronto</div><div class="v">Casa 4 suítes</div><div class="d">Visitas e propostas do imóvel.</div></div>'],
+["WhatsApp","WhatsApp","QR Code e API Oficial em caixas separadas, com mídia, áudio e atribuição de conversa.",["QR Code","API Oficial","Caixas separadas"],'<div class="crmCard"><div class="crmRow"><b>QR Code</b><span class="crmPill">Conectado</span></div><div class="crmRow"><b>API Oficial</b><span class="crmPill">Autorizado</span></div><div class="crmRow"><b>Atendimento humano</b><span>Equipe</span></div></div>'],
+["Disparos","Disparos","Disparo em massa pela API Oficial com modelos aprovados: até 10 mil mensagens por dia.",["API Oficial","Modelos aprovados","10 mil/dia"],'<div class="crmCard dark"><div class="t">Disparo</div><div class="v">500 em 60s</div><div class="d">Cliente atrás de cliente, sem travar o atendimento.</div><div class="crmBar"><i style="width:78%"></i></div></div><div class="crmCard"><div class="d">Olá, recebemos seu cadastro para informações do projeto na Penha.</div></div>'],
+["Automações","Automações","Instagram e Facebook estilo ManyChat: comentário vira resposta pública e DM automática.",["Comentário → DM","Palavra-chave","Lead institucional"],'<div class="crmCard" style="grid-column:1/-1"><div class="crmFlow"><span class="step">Comentário “EU QUERO”</span><span class="arr">→</span><span class="step">Resposta pública</span><span class="arr">→</span><span class="step">DM automática</span><span class="arr">→</span><span class="step">Lead na roleta</span></div></div>'],
+["Documentos","Documentos","Contratos e arquivos da operação guardados junto do lead e da venda.",["Contratos","Arquivos","Por venda"],'<div class="crmCard"><div class="crmRow"><b>Contrato de venda</b><span>PDF</span></div><div class="crmRow"><b>Proposta assinada</b><span>PDF</span></div><div class="crmRow"><b>Documentos do cliente</b><span>Pasta</span></div></div>'],
+["Relatórios","Relatórios","Relatórios e ranking da equipe para decidir com dados, não no escuro.",["Ranking","Exportação PDF","Por período"],'<div class="crmCard"><div class="t">Ranking da equipe</div><div class="crmBar"><i style="width:92%"></i></div><div class="crmBar"><i style="width:74%"></i></div><div class="crmBar"><i style="width:55%"></i></div></div>'],
+["Integrações","Integrações","Canais vinculados ao ImobZap com conexão oficial da Meta: Instagram, Facebook e Meta Ads.",["Instagram","Facebook","Meta Ads"],'<div class="crmCard"><div class="t">Instagram</div><div class="d" style="margin-top:8px">Direct · Comentários · Palavras-chave</div><span class="crmPill">Conectado</span></div><div class="crmCard"><div class="t">Facebook</div><div class="d" style="margin-top:8px">Messenger · Comentários · Página comercial</div><span class="crmPill">Conectado</span></div><div class="crmCard"><div class="t">Meta Ads</div><div class="d" style="margin-top:8px">Formulários · Contas · Campanhas</div><span class="crmPill">Recebendo leads</span></div>'],
+["Configurações","Configurações","Notificações com som, conexões e ajustes da conta, do seu jeito.",["Sino de notificações","Som","Conexões"],'<div class="crmCard"><div class="crmRow"><b>Lead novo</b><span class="crmPill">Ativado</span></div><div class="crmRow"><b>Mensagem nova</b><span class="crmPill">Ativado</span></div><div class="crmRow"><b>Som da notificação</b><span class="crmPill">Caixa</span></div></div>']
+];
+var menu=document.getElementById('crmMenu'),main=document.getElementById('crmMain'),idx=0,timer=null;
+F.forEach(function(f,i){var b=document.createElement('button');b.textContent=f[0];b.onclick=function(){show(i);restart();};menu.appendChild(b);});
+function show(i){idx=i;var f=F[i];
+ Array.prototype.forEach.call(menu.children,function(b,j){b.className=j===i?'on':'';});
+ main.innerHTML='<div class="crumb">'+(i+1)+' / '+F.length+' · Menu do CRM</div><h3>'+f[1]+'</h3><p class="desc">'+f[2]+'</p><div class="crmFields">'+f[3].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div><div class="crmMock">'+f[4]+'</div>';}
+function restart(){clearInterval(timer);timer=setInterval(function(){if(!document.hidden)show((idx+1)%F.length);},4200);}
+show(0);restart();
+})();
+</script>
+
 <div class="strip">WHATSAPP · INSTAGRAM · FACEBOOK · META ADS · FINANCEIRO · ROLETA DE LEADS</div><script>
 let tab='post',channel='whatsapp',pauseUntil=0,phoneVisible=true;
 new IntersectionObserver(e=>{phoneVisible=e[0].isIntersecting}).observe(document.querySelector('.live'));
