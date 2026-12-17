@@ -362,8 +362,8 @@ document.getElementById('commentInput').addEventListener('input',e=>document.get
    Toque manual no seletor/abas pausa o ciclo por 18s. */
 const seq=['post','comments','dm'],chans=['whatsapp','instagram','facebook'];let i=0,waTicks=0;
 setInterval(()=>{if(Date.now()<pauseUntil||!phoneVisible||document.hidden)return;
- if(channel==='whatsapp'){if(++waTicks>=24){waTicks=0;i=0;setChannel('instagram',false);}return;}
+ if(channel==='whatsapp'){if(++waTicks>=36){waTicks=0;i=0;setChannel('instagram',false);}return;}
  i=(i+1)%3;
  if(i===0){const next=chans[(chans.indexOf(channel)+1)%3];setChannel(next,false);}
- else setTab(seq[i],false);},2600);
+ else setTab(seq[i],false);},1700);
 </script></body></html></body></html>
