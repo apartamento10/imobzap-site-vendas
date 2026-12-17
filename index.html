@@ -291,8 +291,7 @@ img{max-width:100%}
 </section>
 
 <div class="strip">WHATSAPP · INSTAGRAM · FACEBOOK · META ADS · FINANCEIRO · ROLETA DE LEADS</div><script>
-let tab='post',channel='instagram',pauseUntil=0,lastScroll=0,phoneVisible=true;
-addEventListener('scroll',()=>{lastScroll=Date.now()},{passive:true});
+let tab='post',channel='instagram',pauseUntil=0,phoneVisible=true;
 new IntersectionObserver(e=>{phoneVisible=e[0].isIntersecting}).observe(document.querySelector('.live'));
 function header(){const h=document.getElementById('header');
  if(channel==='whatsapp'){h.classList.add('waHead');h.innerHTML=`<div class="waTop"><span class="waDots">•••</span><span style="display:flex;gap:3cqw"><span class="waCam"><svg viewBox="0 0 24 24" fill="currentColor" style="height:6.2cqw;width:6.2cqw"><path d="M9.2 5.2 10.6 3h2.8l1.4 2.2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h4.2ZM12 8.2a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6Zm0 2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6Z"/></svg></span><span class="waPlus">+</span></span></div><div class="waTitle"><h3>Conversas</h3></div><div class="waSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="height:4.6cqw;width:4.6cqw"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Pesquisar</div><div class="waFilters"><span class="on">Todas</span><span>Não lidas 9</span><span>Favoritos</span><span>Grupos 2</span><span>+</span></div>`}
@@ -351,7 +350,7 @@ function startWa(){stopWa();waIdx=0;waSent=0;
    oldRows.forEach(r=>{if(r.isConnected)r.animate([{transform:'translateY(-'+h+'px)'},{transform:'translateY(0)'}],{duration:200,easing:'cubic-bezier(.22,.9,.28,1)'});});
  };
  const send=()=>{if(channel!=='whatsapp')return;
-  if(phoneVisible&&!document.hidden&&Date.now()-lastScroll>=500)slideIn();
+  if(phoneVisible&&!document.hidden)slideIn();
   waLater(send,120);};
  waLater(send,120);}
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
@@ -360,7 +359,7 @@ document.getElementById('commentInput').addEventListener('input',e=>document.get
 /* Animação: Instagram (Publicar → Comentários → DM) → Facebook (idem) → WhatsApp, em ciclo.
    Toque manual no seletor/abas pausa o ciclo por 18s. */
 const seq=['post','comments','dm'],chans=['instagram','facebook','whatsapp'];let i=0,waTicks=0;
-setInterval(()=>{if(Date.now()<pauseUntil||!phoneVisible||document.hidden||Date.now()-lastScroll<500)return;
+setInterval(()=>{if(Date.now()<pauseUntil||!phoneVisible||document.hidden)return;
  if(channel==='whatsapp'){if(++waTicks>=24){waTicks=0;i=0;setChannel('instagram',false);}return;}
  i=(i+1)%3;
  if(i===0){const next=chans[(chans.indexOf(channel)+1)%3];setChannel(next,false);}
