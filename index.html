@@ -189,6 +189,18 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* stable-phone-size: no resize when mobile browser chrome hides on scroll */
 @media(max-width:640px){.previa .screen{width:min(260px,calc(100vw - 4rem))!important;transform:none!important}.previa .phoneWrap,.previa .device{transform:none!important}}
+/* botões de canal: cards do CRM, clique suave */
+.previa .channels{background:transparent;border:0;box-shadow:none;padding:0;gap:10px}
+.previa .channels button{position:relative;background:rgba(255,255,255,.82);border:1px solid #dce6d4;border-radius:14px;padding:11px 20px 13px;color:#5b6f66;font-weight:600;box-shadow:0 2px 10px rgba(7,51,42,.05);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease,background .18s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.previa .channels button .chanIcon{filter:grayscale(.45);opacity:.75;transition:filter .18s ease,opacity .18s ease,transform .18s ease}
+.previa .channels button:hover{transform:translateY(-2px);border-color:#b9d6ae;color:#063b2e;background:#fff;box-shadow:0 8px 20px rgba(7,51,42,.09)}
+.previa .channels button:hover .chanIcon{filter:none;opacity:1}
+.previa .channels button:active{transform:translateY(0) scale(.96)}
+.previa .channels button.on{background:#fff;color:#063b2e;font-weight:800;border-color:var(--primary,#0a7a5c);box-shadow:0 0 0 1px var(--primary,#0a7a5c),0 10px 24px rgba(7,51,42,.10)}
+.previa .channels button.on .chanIcon{filter:none;opacity:1;transform:scale(1.08)}
+.previa .channels button.on:after{content:"";position:absolute;left:50%;bottom:5px;width:22px;height:3px;border-radius:99px;background:var(--sidebar-primary,#9be15d);transform:translateX(-50%)}
+.previa .channels button:focus-visible{outline:2px solid var(--ring,#22c55e);outline-offset:2px}
+@media(max-width:560px){.previa .channels{gap:7px}.previa .channels button{padding:9px 11px 11px;border-radius:12px}}
 </style></head><body>
 <header class="topo">
   <div class="barra">
