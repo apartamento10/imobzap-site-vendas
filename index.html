@@ -307,7 +307,7 @@ function startWa(){stopWa();waIdx=0;waSent=0;
   const [name,ini,color]=waClients[waIdx%waClients.length];waIdx++;waSent++;
   box.prepend(waRow(name,ini,color,now()));
   while(box.children.length>7)box.lastChild.remove();
-  waLater(send,850);};
+  waLater(send,350);};
  waLater(send,500);}
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
 tick();setInterval(tick,15000);render();
