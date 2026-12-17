@@ -334,11 +334,11 @@ function startWa(){stopWa();waIdx=0;waSent=0;
  const box=document.getElementById('waMsgs');box.innerHTML='';
  const now=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  const counter=document.getElementById('waCounter');
- const showCounter=()=>{if(counter)counter.textContent='⚡ '+waSent.toLocaleString('pt-BR')+' enviadas · 1.000 em 60s';};
+ const showCounter=()=>{if(counter)counter.textContent='⚡ '+waSent.toLocaleString('pt-BR')+' enviadas · 500 em 60s';};
  // lista já populada, como na tela real; contador começa igual às linhas visíveis
  for(let k=5;k>=1;k--){const [n,i,c]=waClients[k%waClients.length];box.appendChild(waRow(n,i,c,now()));}
  waIdx=6;waSent=5;showCounter();
- // 1.000 disparos em 60 segundos: 1 linha a cada 60ms, contador +1 sincronizado com cada linha
+ // 500 disparos em 60 segundos: 1 linha a cada 120ms, contador +1 sincronizado com cada linha
  const slideIn=()=>{
    const [name,ini,color]=waClients[waIdx%waClients.length];waIdx++;
    const row=waRow(name,ini,color,now());
@@ -352,8 +352,8 @@ function startWa(){stopWa();waIdx=0;waSent=0;
  };
  const send=()=>{if(channel!=='whatsapp')return;
   if(phoneVisible&&!document.hidden&&Date.now()-lastScroll>=500)slideIn();
-  waLater(send,60);};
- waLater(send,60);}
+  waLater(send,120);};
+ waLater(send,120);}
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
 tick();setInterval(tick,15000);render();
 document.getElementById('commentInput').addEventListener('input',e=>document.getElementById('commentText').textContent=e.target.value);
