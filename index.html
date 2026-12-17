@@ -166,6 +166,12 @@ body{background:radial-gradient(1100px 620px at 88% -5%,#f4ead3,transparent 60%)
 .brandMini{width:5.2cqw;height:5.2cqw;object-fit:contain;flex-shrink:0}
 .waTitle h3{display:flex;align-items:center;gap:2.6cqw}
 .waTitle h3 img{width:7.5cqw;height:7.5cqw;object-fit:contain}
+/* responsivo celular + computador */
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+@media(min-width:901px){.floatCard{display:flex}.previa .screen{width:min(390px,calc((100dvh - 13.5rem)*0.4603))}}
+@media(max-width:900px){.floatCard{display:none!important}.live{padding:26px 12px 54px!important}.topo{padding:16px 18px 0}.barra{gap:12px}.links{gap:12px;font-size:14px}.logo{height:48px}.centro{padding-top:38px}h1{font-size:clamp(34px,9vw,46px)}}
+@media(max-width:560px){.links a:first-child{display:none}.links{gap:10px;font-size:13px}.btn{padding:10px 13px}.logo{height:42px}.selo{font-size:12px;padding:7px 12px}.previa .channels{max-width:96vw}.previa .channels button{padding:8px 10px;font-size:13px;gap:5px}.chanIcon{width:18px;height:18px}.previa .screen{width:min(372px,92vw,calc((100dvh - 12rem)*0.4603))}}
 </style></head><body>
 <header class="topo">
   <div class="barra">
