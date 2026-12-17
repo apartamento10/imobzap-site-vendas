@@ -100,32 +100,33 @@ h1 .verde{color:#65a30d;font-style:italic}
 .previa .fbActions>*{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
 .previa .bubble.fb{background:#0084ff;color:#fff}
 .previa .bubble.fb a{background:rgba(255,255,255,.2);color:#fff}
-/* WhatsApp: mesmo aparelho, conversa em loop */
-.previa .waView{display:none;height:100%;flex-direction:column;background:#efeae2;color:#111b21}
+/* WhatsApp real: lista de conversas (referência do Leandro) */
+.previa .header.waHead{display:block;border-bottom:0;padding:1cqw 5cqw 2.5cqw;background:#fff;text-align:left}
+.previa .waTitle{display:flex;align-items:center;justify-content:space-between}
+.previa .waTitle h3{margin:0;font-size:8.6cqw;font-weight:800;letter-spacing:-.02em;color:#111b21}
+.previa .waTitle .waActs{display:flex;gap:5.5cqw;color:#111b21}
+.previa .waSearch{margin-top:3cqw;display:flex;align-items:center;gap:2.5cqw;background:#f0f2f5;border-radius:999px;padding:2.6cqw 4cqw;color:#667781;font-size:3.9cqw}
+.previa .waFilters{margin-top:3.2cqw;display:flex;gap:2.2cqw}
+.previa .waFilters span{border:1px solid #e9edef;border-radius:999px;padding:1.7cqw 3.6cqw;font-size:3.5cqw;font-weight:600;color:#54656f}
+.previa .waFilters span.on{background:#d9fdd3;border-color:#d9fdd3;color:#008069}
+.previa .waView{display:none;height:100%;flex-direction:column;background:#fff;color:#111b21;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .previa .waView.on{display:flex}
-.previa .waAvatar{display:grid;height:9.5cqw;width:9.5cqw;flex-shrink:0;place-items:center;border-radius:999px;background:#00a884;font-size:3.4cqw;font-weight:700;color:#fff}
-.previa .waMsgs{flex:1;min-height:0;overflow:hidden;padding:3cqw 3.5cqw 2cqw;display:flex;flex-direction:column;gap:2cqw}
-.previa .waDay{align-self:center;background:#fff;color:#54656f;font-size:2.9cqw;font-weight:600;padding:1.2cqw 3cqw;border-radius:8px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
-.previa .waMsg{display:none;max-width:82%;padding:2cqw 2.8cqw 1.4cqw;border-radius:12px;font-size:3.4cqw;line-height:1.35;box-shadow:0 1px 1px rgba(11,20,26,.13)}
-.previa .waMsg.in{align-self:flex-start;background:#fff;border-top-left-radius:2px}
-.previa .waMsg.out{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
-.previa .waMsg.show{display:block;animation:waPop .28s ease-out}
-@keyframes waPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
-.previa .waMsg p{margin:0}
-.previa .waClient{align-self:center;background:#fff;color:#008069;font-size:3cqw;font-weight:700;padding:1.2cqw 3.2cqw;border-radius:999px;box-shadow:0 1px 1px rgba(11,20,26,.13);animation:waPop .25s ease-out}
-.previa .waCount{align-self:center;background:#075e54;color:#fff;font-size:2.9cqw;font-weight:700;padding:1.4cqw 3.6cqw;border-radius:999px;box-shadow:0 1px 2px rgba(11,20,26,.2)}
-.previa .waMeta{display:flex;justify-content:flex-end;align-items:center;gap:1cqw;margin-top:.6cqw;font-size:2.6cqw;color:#667781}
-.previa .waMeta svg{color:#53bdeb}
-.previa .waTyping{align-self:flex-start;background:#fff;border-radius:12px;border-top-left-radius:2px;padding:2.6cqw 3.4cqw;box-shadow:0 1px 1px rgba(11,20,26,.13);display:none;gap:1.2cqw}
-.previa .waTyping.on{display:flex}
-.previa .waTyping i{width:1.8cqw;height:1.8cqw;border-radius:999px;background:#8696a0;animation:waBlink 1s infinite}
-.previa .waTyping i:nth-child(2){animation-delay:.18s}.previa .waTyping i:nth-child(3){animation-delay:.36s}
-@keyframes waBlink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
-.previa .waBar{margin:0 2.5cqw 5.5cqw;display:none;align-items:center;gap:2.5cqw}
-.previa .waBar.on{display:flex}
-.previa .waInput{flex:1;min-width:0;display:flex;align-items:center;gap:2.8cqw;background:#fff;border-radius:999px;padding:2.6cqw 3.5cqw;color:#8696a0;font-size:3.4cqw;box-shadow:0 1px 2px rgba(11,20,26,.15)}
-.previa .waInput span{flex:1}
-.previa .waMic{display:grid;height:11cqw;width:11cqw;flex-shrink:0;place-items:center;border-radius:999px;background:#00a884;color:#fff;box-shadow:0 1px 2px rgba(11,20,26,.25)}
+.previa .waMsgs{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.previa .waRow{display:flex;gap:3.8cqw;padding:3.4cqw 5cqw 0;animation:waRowIn .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes waRowIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.previa .waAvatar{display:grid;height:13.5cqw;width:13.5cqw;flex-shrink:0;place-items:center;border-radius:999px;font-size:4.6cqw;font-weight:700;color:#fff}
+.previa .waRowMain{flex:1;min-width:0;border-bottom:1px solid #e9edef;padding-bottom:3.4cqw}
+.previa .waRowTop{display:flex;align-items:baseline;justify-content:space-between;gap:3cqw}
+.previa .waRowName{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:4.7cqw;font-weight:600;color:#111b21}
+.previa .waRowTime{flex-shrink:0;font-size:3.4cqw;color:#667781}
+.previa .waRowPrev{margin:.8cqw 0 0;display:flex;align-items:center;gap:1.4cqw;font-size:4cqw;line-height:1.35;color:#667781}
+.previa .waRowPrev svg{flex-shrink:0;color:#53bdeb}
+.previa .waRowPrev span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.previa .waNav{margin:0 3.5cqw 6.5cqw;display:flex;align-items:flex-end;justify-content:space-around;background:rgba(255,255,255,.92);border:1px solid #e9edef;border-radius:999px;padding:2.4cqw 2cqw;box-shadow:0 6px 24px rgba(11,20,26,.14);color:#111b21}
+.previa .waNav div{display:flex;flex-direction:column;align-items:center;gap:.7cqw;font-size:2.9cqw;font-weight:600}
+.previa .waNav .on{background:#f0f2f5;border-radius:999px;padding:1.6cqw 4.5cqw;position:relative}
+.previa .waNav .badge{position:absolute;top:-.5cqw;right:2cqw;background:#25d366;color:#fff;border-radius:999px;font-size:2.7cqw;font-weight:700;padding:.2cqw 1.8cqw}
+.previa .waBar{display:none!important}
 .previa .tabs.hidden{visibility:hidden}
 
 section{scroll-margin-top:80px;border-top:1px solid #e6dfca}section:first-of-type{border-top:0}#api,#ads{background:#fffdf6;border-radius:32px}.card{transition:.25s}.card:hover{transform:translateY(-3px)}details p{line-height:1.7;color:#3d5a52}
@@ -170,11 +171,8 @@ section{scroll-margin-top:80px;border-top:1px solid #e6dfca}section:first-of-typ
 <div class="fbCounts"><span class="fbLike"><span class="fbLikeIcon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:2.8cqw;width:2.8cqw;"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg></span></span><span style="display:flex;gap:12px"></span></div>
 <div class="fbActions"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:5cqw;width:5cqw;"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>Curtir</span><button onclick="setTab('comments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:5cqw;width:5cqw;"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Comentar</button><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:5cqw;width:5cqw;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>Compartilhar</span></div>
 </div>
-<div class="waView" id="waView"><div class="waMsgs" id="waMsgs">
-<div class="waDay">Disparo API · hoje</div>
-<div class="waCount" id="waCount">Enviando…</div>
-<div class="waTyping" id="waTyping"><i></i><i></i><i></i></div>
-</div></div>
+<div class="waView" id="waView"><div class="waMsgs" id="waMsgs"></div>
+<div class="waNav"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="height:6.4cqw;width:6.4cqw"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8a9.2 9.2 0 1 0 9.2 9.2" stroke-dasharray="3 3"/></svg>Atualizações</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="height:6.4cqw;width:6.4cqw"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Ligações</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="height:6.4cqw;width:6.4cqw"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M18.6 15.4c1.6.7 2.6 2.2 3 4.6"/></svg>Comunidades</div><div class="on"><span class="badge">9</span><svg viewBox="0 0 24 24" fill="currentColor" style="height:6.4cqw;width:6.4cqw"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.6L5 22l3.9-2c1 .3 2 .4 3.1.4 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg>Conversas</div><div><span class="waAvatar" style="height:8cqw;width:8cqw;font-size:3cqw;background:#00a884">EU</span>Você</div></div></div>
 <button class="scrim" id="scrim" onclick="setTab('post')" aria-label="Fechar comentários"></button>
 <div class="sheet" id="sheet"><div class="grab"></div><p class="sheetTitle">Comentários</p>
 <div class="comments">
@@ -199,9 +197,9 @@ Ho un'offerta speciale disponibile proprio ora!</p><a href="https://pay.hotmart.
 <div class="strip">WHATSAPP · INSTAGRAM · FACEBOOK · META ADS · FINANCEIRO · ROLETA DE LEADS</div><script>
 let tab='post',channel='instagram',pauseUntil=0;
 function header(){const h=document.getElementById('header');
- if(channel==='whatsapp'){h.innerHTML=`<button aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="height:7cqw;width:7cqw;"><path d="m15 18-6-6 6-6"/></svg></button><div class="waAvatar" id="waAvatar">AS</div><div style="flex:1;min-width:0;text-align:left"><p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3.8cqw;font-weight:600;line-height:1.25" id="waName">Ana Souza</p><p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3cqw;line-height:1.25;color:#667781" id="waStatus">Disparo API · enviando…</p></div><div style="display:flex;align-items:center;gap:5cqw;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:7cqw;width:7cqw;"><path d="m16 10 6-3v10l-6-3"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:6.2cqw;width:6.2cqw;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>`}
- else if(tab==='dm'){h.innerHTML=`<button onclick="setTab('post')" aria-label="Voltar" "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="height:7cqw;width:7cqw;"><path d="m15 18-6-6 6-6"/></svg></button><div class="avatar"><div>CA</div></div><div style="flex:1;min-width:0;text-align:left"><p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3.5cqw;font-weight:600;line-height:1.25">carlottaerocco</p><p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:2.9cqw;line-height:1.25;color:#737373">Ativo(a) agora</p></div><div style="display:flex;align-items:center;gap:5cqw;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:6.2cqw;width:6.2cqw;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:7cqw;width:7cqw;"><path d="m16 10 6-3v10l-6-3"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>`}
- else{h.innerHTML=`<button onclick="setTab('post')" aria-label="Voltar" "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="height:7cqw;width:7cqw;"><path d="m15 18-6-6 6-6"/></svg></button><div style="flex:1;min-width:0;text-align:center">${tab==='post'?'<p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3cqw;text-transform:uppercase;letter-spacing:.025em;color:#737373">carlottaerocco</p>':''}<p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3.7cqw;font-weight:600;line-height:1.25;letter-spacing:-.025em">Publicação</p></div><span style="width:7cqw;flex-shrink:0"></span>`}}
+ if(channel==='whatsapp'){h.classList.add('waHead');h.innerHTML=`<div class="waTitle"><h3>Conversas</h3><div class="waActs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="height:6.6cqw;width:6.6cqw"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="height:6.6cqw;width:6.6cqw"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></div></div><div class="waSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="height:4.6cqw;width:4.6cqw"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Pesquisar</div><div class="waFilters"><span class="on">Todas</span><span>Não lidas</span><span>Favoritos</span><span>Grupos</span></div>`}
+ else{h.classList.remove('waHead'); if(tab==='dm'){h.innerHTML=`<button onclick="setTab('post')" aria-label="Voltar" "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="height:7cqw;width:7cqw;"><path d="m15 18-6-6 6-6"/></svg></button><div class="avatar"><div>CA</div></div><div style="flex:1;min-width:0;text-align:left"><p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3.5cqw;font-weight:600;line-height:1.25">carlottaerocco</p><p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:2.9cqw;line-height:1.25;color:#737373">Ativo(a) agora</p></div><div style="display:flex;align-items:center;gap:5cqw;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:6.2cqw;width:6.2cqw;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:7cqw;width:7cqw;"><path d="m16 10 6-3v10l-6-3"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>`}
+ else{h.innerHTML=`<button onclick="setTab('post')" aria-label="Voltar" "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="height:7cqw;width:7cqw;"><path d="m15 18-6-6 6-6"/></svg></button><div style="flex:1;min-width:0;text-align:center">${tab==='post'?'<p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3cqw;text-transform:uppercase;letter-spacing:.025em;color:#737373">carlottaerocco</p>':''}<p style="margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:3.7cqw;font-weight:600;line-height:1.25;letter-spacing:-.025em">Publicação</p></div><span style="width:7cqw;flex-shrink:0"></span>`}}}
 function render(){header();
  const wa=channel==='whatsapp';
  document.getElementById('postView').style.display=(!wa&&channel==='instagram'&&tab!=='dm')?'flex':'none';
@@ -222,27 +220,28 @@ function setChannel(c,manual=true){if(manual)pauseUntil=Date.now()+18000;channel
  if(c==='whatsapp')startWa();else stopWa();}
 /* WhatsApp: disparo API, um cliente atrás do outro, rápido, em loop */
 let waTimers=[],waIdx=0,waSent=0;
-const waClients=[['Ana Souza','AS'],['Carlos Lima','CL'],['Mariana Costa','MC'],['João Pedro','JP'],['Fernanda Alves','FA'],['Ricardo Santos','RS'],['Juliana Rocha','JR'],['Bruno Ferreira','BF']];
+const waClients=[['Ana Souza','AS','#00a884'],['Carlos Lima','CL','#7c5cd6'],['Mariana Costa','MC','#e91e63'],['João Pedro','JP','#1e88e5'],['Fernanda Alves','FA','#fb8c00'],['Ricardo Santos','RS','#00897b'],['Juliana Rocha','JR','#8e24aa'],['Bruno Ferreira','BF','#3949ab'],['Camila Duarte','CD','#d81b60'],['Lucas Ferreira','LF','#039be5']];
 const waText='Olá, recebemos seu cadastro para informações do projeto na Penha.';
 function waLater(fn,ms){waTimers.push(setTimeout(fn,ms));}
 function stopWa(){waTimers.forEach(clearTimeout);waTimers=[];}
+function waRow(name,ini,color,time){
+ const row=document.createElement('div');row.className='waRow';
+ row.innerHTML='<div class="waAvatar" style="background:'+color+'">'+ini+'</div><div class="waRowMain"><div class="waRowTop"><p class="waRowName"></p><span class="waRowTime">'+time+'</span></div><p class="waRowPrev"><svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="height:3.2cqw;width:4.8cqw"><path d="m1 6.5 3.5 3.5L11 3.5"/><path d="m7.5 10 1 1L17 3.5" transform="translate(-1.5 0)"/></svg><span></span></p></div>';
+ row.querySelector('.waRowName').textContent=name;
+ row.querySelector('.waRowPrev span').textContent=waText;
+ return row;}
 function startWa(){stopWa();waIdx=0;waSent=0;
- const box=document.getElementById('waMsgs');
- box.querySelectorAll('.waMsg,.waClient').forEach(m=>m.remove());
- const count=document.getElementById('waCount');count.textContent='Enviando…';
+ const box=document.getElementById('waMsgs');box.innerHTML='';
+ const now=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+ // lista já populada, como na tela real
+ for(let k=5;k>=1;k--){const [n,i,c]=waClients[k%waClients.length];box.appendChild(waRow(n,i,c,now()));}
+ waIdx=6;
  const send=()=>{if(channel!=='whatsapp')return;
-  const [name,ini]=waClients[waIdx%waClients.length];waIdx++;waSent++;
-  const av=document.getElementById('waAvatar'),nm=document.getElementById('waName'),st=document.getElementById('waStatus');
-  if(av)av.textContent=ini;if(nm)nm.textContent=name;if(st)st.textContent='Disparo API · enviando…';
-  const label=document.createElement('div');label.className='waClient';label.textContent=name;
-  const msg=document.createElement('div');msg.className='waMsg out show';
-  msg.innerHTML='<p></p><div class="waMeta">agora <svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="height:3cqw;width:4.4cqw;"><path d="m1 6.5 3.5 3.5L11 3.5"/><path d="m7 10 1 1L16.5 3.5" transform="translate(-1.5 0)"/></svg></div>';
-  msg.querySelector('p').textContent=waText;
-  box.appendChild(label);box.appendChild(msg);box.appendChild(count);
-  count.textContent='✓ '+waSent+(waSent===1?' mensagem enviada':' mensagens enviadas');
-  while(box.querySelectorAll('.waMsg').length>4){box.querySelector('.waClient')?.remove();box.querySelector('.waMsg')?.remove();}
-  waLater(send,700);};
- send();}
+  const [name,ini,color]=waClients[waIdx%waClients.length];waIdx++;waSent++;
+  box.prepend(waRow(name,ini,color,now()));
+  while(box.children.length>7)box.lastChild.remove();
+  waLater(send,850);};
+ waLater(send,500);}
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
 tick();setInterval(tick,15000);render();
 document.getElementById('commentInput').addEventListener('input',e=>document.getElementById('commentText').textContent=e.target.value);
