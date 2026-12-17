@@ -248,7 +248,7 @@ img{max-width:100%}
 <div class="previa">
 <div class="device">
 
-<div class="tabs channels" role="tablist" aria-label="Canal da prévia"><button id="chan-instagram" class="on" role="tab" aria-selected="true" onclick="setChannel('instagram')"><img decoding="async" loading="lazy" class="chanIcon" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/960px-Instagram_logo_2022.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220518162235" alt="Instagram">Instagram</button><button id="chan-facebook" role="tab" aria-selected="false" onclick="setChannel('facebook')"><img decoding="async" loading="lazy" class="chanIcon" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2021_Facebook_icon.svg/960px-2021_Facebook_icon.svg.png?utm_source=en.wikibooks.org&utm_campaign=index&utm_content=thumbnail" alt="Facebook">Facebook</button><button id="chan-whatsapp" role="tab" aria-selected="false" onclick="setChannel('whatsapp')"><img decoding="async" loading="lazy" class="chanIcon" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/WhatsApp_Logo_green.svg/500px-WhatsApp_Logo_green.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20250228034309" alt="WhatsApp"><span class="waWord">WhatsApp</span></button></div>
+<div class="tabs channels" role="tablist" aria-label="Canal da prévia"><button id="chan-whatsapp" class="on" role="tab" aria-selected="true" onclick="setChannel('whatsapp')"><img decoding="async" loading="lazy" class="chanIcon" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/WhatsApp_Logo_green.svg/500px-WhatsApp_Logo_green.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20250228034309" alt="WhatsApp"><span class="waWord">WhatsApp</span></button><button id="chan-instagram" role="tab" aria-selected="false" onclick="setChannel('instagram')"><img decoding="async" loading="lazy" class="chanIcon" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/960px-Instagram_logo_2022.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220518162235" alt="Instagram">Instagram</button><button id="chan-facebook" role="tab" aria-selected="false" onclick="setChannel('facebook')"><img decoding="async" loading="lazy" class="chanIcon" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2021_Facebook_icon.svg/960px-2021_Facebook_icon.svg.png?utm_source=en.wikibooks.org&utm_campaign=index&utm_content=thumbnail" alt="Facebook">Facebook</button></div>
 <div class="phoneStage"><div class="floatCard left"><span class="fcIcon">✓</span><div><b>Comentário detectado</b><span>eu quero&nbsp; 💬</span></div></div><div class="floatCard right"><span class="fcIcon plane">➤</span><div><b>DM enviada automaticamente</b><span>há 2 segundos</span></div></div><div class="phoneWrap">
 <div class="side" style="top:17%;height:28px"></div><div class="side" style="top:23%;height:48px"></div><div class="side" style="top:30.5%;height:48px"></div><div class="side r" style="top:25%;height:64px"></div>
 <div class="titanium"><div class="black"><div class="screen">
@@ -293,7 +293,7 @@ img{max-width:100%}
 </section>
 
 <div class="strip">WHATSAPP · INSTAGRAM · FACEBOOK · META ADS · FINANCEIRO · ROLETA DE LEADS</div><script>
-let tab='post',channel='instagram',pauseUntil=0,phoneVisible=true;
+let tab='post',channel='whatsapp',pauseUntil=0,phoneVisible=true;
 new IntersectionObserver(e=>{phoneVisible=e[0].isIntersecting}).observe(document.querySelector('.live'));
 function header(){const h=document.getElementById('header');
  if(channel==='whatsapp'){h.classList.add('waHead');h.innerHTML=`<div class="waTop"><span class="waDots">•••</span><span style="display:flex;gap:3cqw"><span class="waCam"><svg viewBox="0 0 24 24" fill="currentColor" style="height:6.2cqw;width:6.2cqw"><path d="M9.2 5.2 10.6 3h2.8l1.4 2.2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h4.2ZM12 8.2a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6Zm0 2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6Z"/></svg></span><span class="waPlus">+</span></span></div><div class="waTitle"><h3>Conversas</h3></div><div class="waSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="height:4.6cqw;width:4.6cqw"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Pesquisar</div><div class="waFilters"><span class="on">Todas</span><span>Não lidas 9</span><span>Favoritos</span><span>Grupos 2</span><span>+</span></div>`}
@@ -315,7 +315,7 @@ function render(){header();
  document.querySelector('.comment.reply .ctext').innerHTML='<a href="#">@mariana.souza</a> '+(channel==='facebook'?'Te enviei os detalhes no Messenger! 😉':'Te enviei os detalhes no Direct! 😉');
  document.getElementById('previaTabs').classList.toggle('hidden',wa);
  ['post','comments','dm'].forEach(k=>document.getElementById('tab-'+k).classList.toggle('on',k===tab));
- ['instagram','facebook','whatsapp'].forEach(k=>{const b=document.getElementById('chan-'+k);b.classList.toggle('on',k===channel);b.setAttribute('aria-selected',k===channel)});}
+ ['whatsapp','instagram','facebook'].forEach(k=>{const b=document.getElementById('chan-'+k);b.classList.toggle('on',k===channel);b.setAttribute('aria-selected',k===channel)});}
 function setTab(t,manual=true){if(manual)pauseUntil=Date.now()+18000;tab=t;render();}
 function setChannel(c,manual=true){if(manual)pauseUntil=Date.now()+18000;channel=c;tab='post';render();
  if(c==='whatsapp')startWa();else stopWa();}
@@ -356,11 +356,11 @@ function startWa(){stopWa();waIdx=0;waSent=0;
   waLater(send,120);};
  waLater(send,120);}
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
-tick();setInterval(tick,15000);render();
+tick();setInterval(tick,15000);render();startWa();
 document.getElementById('commentInput').addEventListener('input',e=>document.getElementById('commentText').textContent=e.target.value);
-/* Animação: Instagram (Publicar → Comentários → DM) → Facebook (idem) → WhatsApp, em ciclo.
+/* Animação: WhatsApp → Instagram (Publicar → Comentários → DM) → Facebook (idem), em ciclo.
    Toque manual no seletor/abas pausa o ciclo por 18s. */
-const seq=['post','comments','dm'],chans=['instagram','facebook','whatsapp'];let i=0,waTicks=0;
+const seq=['post','comments','dm'],chans=['whatsapp','instagram','facebook'];let i=0,waTicks=0;
 setInterval(()=>{if(Date.now()<pauseUntil||!phoneVisible||document.hidden)return;
  if(channel==='whatsapp'){if(++waTicks>=24){waTicks=0;i=0;setChannel('instagram',false);}return;}
  i=(i+1)%3;
